@@ -15,7 +15,7 @@
     --bg:#ffffff; --ink:#0a0a0a; --ink-2:#3d3d3d; --grey:#717171; --faint:#a8a8a8;
     --line:#e8e8e8; --card:#f4f4f4; --pill:#f1f1f1; --pill-ink:#0a0a0a;
     --btn-bg:#0a0a0a; --btn-ink:#ffffff; --overlay:rgba(10,10,10,.45);
-    --radius:24px; --header-h:72px;
+    --radius:24px; --header-h:64px;
     color-scheme: light;
   }
   @media (prefers-color-scheme: dark){
@@ -44,14 +44,20 @@
   .mono{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
   .grey{color:var(--grey)}
 
-  /* ---------- Header ---------- */
-  header{position:sticky;top:0;z-index:60;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  /* ---------- Header: white and minimal, like the Nelty reference ----------
+     Always white with black text, whatever the colour scheme: small wordmark
+     left; the right side is one group: small grey city clock, black pill, dot, Menu. */
+  header{position:sticky;top:0;z-index:60;background:#ffffff;color:#0a0a0a;border-bottom:1px solid transparent}
   .header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:var(--header-h)}
-  .brand{font-weight:900;font-size:21px;letter-spacing:-.03em;text-decoration:none;white-space:nowrap}
-  .brand span{color:var(--grey);font-weight:600}
-  .clockbox{display:flex;align-items:center;gap:10px;color:var(--grey)}
-  .clockbox .dot{width:7px;height:7px;border-radius:50%;background:#22c55e;flex:none}
-  #clock{font-variant-numeric:tabular-nums;color:var(--ink)}
+  .brand{font-weight:800;font-size:22px;letter-spacing:-.04em;text-decoration:none;white-space:nowrap;color:#0a0a0a}
+  .clockbox{display:flex;align-items:center;gap:5px;color:#8a8a8a;font-size:14px;font-weight:400;letter-spacing:-.01em;text-transform:none}
+  #clock{font-variant-numeric:tabular-nums;color:#8a8a8a}
+  .header-dot{width:15px;height:15px;border-radius:50%;background:#0a0a0a;flex:none;margin:0 4px}
+  .btn-contact{background:#0a0a0a;color:#ffffff;padding:10px 22px;font-size:14.5px;font-weight:500;min-height:42px}
+  .btn-contact:hover{transform:translateY(-1px)}
+  .menu-btn{display:inline-flex;align-items:center;gap:9px;background:transparent;border:0;color:#0a0a0a;font-size:14.5px;font-weight:500;padding:10px 4px;min-height:42px}
+  .menu-dots{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:13px;height:13px}
+  .menu-dots i{width:4px;height:4px;border-radius:50%;background:#0a0a0a;display:block}
   .header-actions{display:flex;align-items:center;gap:10px}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;border:1px solid transparent;padding:12px 24px;font-size:15px;font-weight:600;text-decoration:none;transition:transform .18s ease, background .18s ease, color .18s ease;min-height:46px}
   .btn-dark{background:var(--btn-bg);color:var(--btn-ink)}
@@ -67,39 +73,61 @@
   .menu-panel a:hover{background:rgba(127,127,127,.25)}
   .menu-panel a small{font-family:"JetBrains Mono",monospace;font-size:11px;opacity:.6}
 
-  /* ---------- Hero: centred minimal text, cards autoplay in a loop (Nelty video) ----------
-     No scroll, no pin: the 10 cards run a ~5s CSS loop forever on page load:
-     low arc at the bottom -> fan up and spread with rotation -> rise and fade
-     out -> fade back in at the low arc -> repeat. Text stays fixed in the middle. */
+  /* ---------- Hero, copied from the Nelty reference ----------
+     White stage, centred minimal text, and BIG cards (300-340px) on a wide
+     gentle arc that is WIDER than the viewport: spacing per step (352px in
+     the fan) is larger than the card width, so cards sit side by side with
+     real gaps, only ~5-7 are visible at once, the middle ones fully visible
+     and the outer ones partly off-screen left and right, dropping away and
+     rotating -20deg to +20deg and beyond at the far edges, like Nelty.
+     Autoplay loop, ~5s, no scroll needed, phases matched to the video:
+       0.00s (0%)   low arc at the bottom, text visible
+       1.25s (25%)  cards fan up and spread wide
+       2.47s (49%)  cards keep rising, cards and text fade out
+       3.70s (74%)  giant QASIM RAZA wordmark fades in, blurred to sharp
+       5.00s (100%) wordmark fades, low arc and text fade back in, repeat */
   .hero-scroll{position:relative;height:auto}
-  .hero-stage{position:relative;top:0;height:calc(100svh - var(--header-h));min-height:520px;overflow:hidden;background:#ffffff;color:#0a0a0a}
-  .hero-core{position:absolute;inset:0;bottom:26%;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
-  .hero-eyebrow{margin:0 0 clamp(16px,2.4vh,24px);font-size:clamp(14px,1.25vw,17px);font-weight:400;letter-spacing:-.01em;color:#717171}
-  .hero h1{font-size:clamp(34px,5.4vw,80px);line-height:1.05;letter-spacing:-.03em;font-weight:500;margin:0;color:#0a0a0a}
-  .hero-scroll-note{margin:clamp(18px,2.6vh,26px) 0 0;font-size:clamp(14px,1.25vw,17px);font-weight:400;letter-spacing:-.01em;color:#717171}
+  .hero-stage{position:relative;top:0;height:calc(100svh - var(--header-h));min-height:540px;overflow:hidden;background:#ffffff;color:#0a0a0a}
+  .hero-core{position:absolute;inset:0;bottom:30%;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;animation:heroTextLoop 5s ease-in-out infinite;will-change:opacity}
+  .hero-eyebrow{margin:0 0 clamp(18px,2.6vh,26px);font-size:clamp(16px,1.35vw,21px);font-weight:400;letter-spacing:-.01em;color:#737373}
+  .hero h1{font-size:clamp(38px,4.4vw,62px);line-height:1.08;letter-spacing:-.035em;font-weight:500;margin:0;color:#0a0a0a}
+  .hero-scroll-note{margin:clamp(22px,3.2vh,34px) 0 0;font-size:clamp(15px,1.2vw,19px);font-weight:400;letter-spacing:-.01em;color:#8a8a8a}
+  @keyframes heroTextLoop{
+    0%,44%{opacity:1}
+    56%,88%{opacity:0}
+    100%{opacity:1}
+  }
   .fan{position:absolute;inset:0;z-index:10}
-  .fan-card{position:absolute;left:50%;top:56%;width:clamp(180px,15.5vw,300px);aspect-ratio:16/9;border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.25);background:var(--card);pointer-events:none;will-change:transform,opacity;
-    --t:0;--sp-low:clamp(52px,7vw,138px);--sp-fan:clamp(86px,11vw,216px);--rot-low:4.2deg;--rot-fan:7.6deg;--sag-low:0vh;--sag-fan:0vh;
+  .fan-card{position:absolute;left:50%;top:50%;width:clamp(300px,23vw,340px);aspect-ratio:16/9;border-radius:16px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.16);background:#f4f4f4;pointer-events:none;will-change:transform,opacity;
+    --t:0;--sp-low:274px;--sp-fan:352px;--rot-low:6.5deg;--rot-fan:7.5deg;--sag-low:0vh;--sag-fan:0vh;
     animation:fanLoop 5s cubic-bezier(.45,.02,.22,1) infinite}
-  .fan-card:nth-child(1){--t:-4.5;--sag-low:10vh;--sag-fan:8.5vh;z-index:21}
-  .fan-card:nth-child(2){--t:-3.5;--sag-low:6.1vh;--sag-fan:5.1vh;z-index:23}
-  .fan-card:nth-child(3){--t:-2.5;--sag-low:3.1vh;--sag-fan:2.6vh;z-index:25}
-  .fan-card:nth-child(4){--t:-1.5;--sag-low:1.1vh;--sag-fan:.95vh;z-index:27}
-  .fan-card:nth-child(5){--t:-.5;--sag-low:.12vh;--sag-fan:.1vh;z-index:29}
-  .fan-card:nth-child(6){--t:.5;--sag-low:.12vh;--sag-fan:.1vh;z-index:29}
-  .fan-card:nth-child(7){--t:1.5;--sag-low:1.1vh;--sag-fan:.95vh;z-index:27}
-  .fan-card:nth-child(8){--t:2.5;--sag-low:3.1vh;--sag-fan:2.6vh;z-index:25}
-  .fan-card:nth-child(9){--t:3.5;--sag-low:6.1vh;--sag-fan:5.1vh;z-index:23}
-  .fan-card:nth-child(10){--t:4.5;--sag-low:10vh;--sag-fan:8.5vh;z-index:21}
+  .fan-card:nth-child(1){--t:-4.5;--sag-low:70.9vh;--sag-fan:60.8vh;z-index:21}
+  .fan-card:nth-child(2){--t:-3.5;--sag-low:42.9vh;--sag-fan:36.8vh;z-index:23}
+  .fan-card:nth-child(3){--t:-2.5;--sag-low:21.9vh;--sag-fan:18.8vh;z-index:25}
+  .fan-card:nth-child(4){--t:-1.5;--sag-low:7.9vh;--sag-fan:6.8vh;z-index:27}
+  .fan-card:nth-child(5){--t:-.5;--sag-low:.9vh;--sag-fan:.8vh;z-index:29}
+  .fan-card:nth-child(6){--t:.5;--sag-low:.9vh;--sag-fan:.8vh;z-index:29}
+  .fan-card:nth-child(7){--t:1.5;--sag-low:7.9vh;--sag-fan:6.8vh;z-index:27}
+  .fan-card:nth-child(8){--t:2.5;--sag-low:21.9vh;--sag-fan:18.8vh;z-index:25}
+  .fan-card:nth-child(9){--t:3.5;--sag-low:42.9vh;--sag-fan:36.8vh;z-index:23}
+  .fan-card:nth-child(10){--t:4.5;--sag-low:70.9vh;--sag-fan:60.8vh;z-index:21}
   @keyframes fanLoop{
-    0%{transform:translate(-50%,-50%) translateX(calc(var(--t) * var(--sp-low))) translateY(calc(38vh + var(--sag-low))) rotate(calc(var(--t) * var(--rot-low)));opacity:1}
-    38%{transform:translate(-50%,-50%) translateX(calc(var(--t) * var(--sp-fan))) translateY(calc(15vh + var(--sag-fan))) rotate(calc(var(--t) * var(--rot-fan)));opacity:1}
-    60%{transform:translate(-50%,-50%) translateX(calc(var(--t) * var(--sp-fan))) translateY(calc(-13vh + var(--sag-fan))) rotate(calc(var(--t) * var(--rot-fan)));opacity:0}
-    76%{transform:translate(-50%,-50%) translateX(calc(var(--t) * var(--sp-low))) translateY(calc(38vh + var(--sag-low))) rotate(calc(var(--t) * var(--rot-low)));opacity:0}
-    100%{transform:translate(-50%,-50%) translateX(calc(var(--t) * var(--sp-low))) translateY(calc(38vh + var(--sag-low))) rotate(calc(var(--t) * var(--rot-low)));opacity:1}
+    0%{transform:translate(-50%,-50%) translateX(calc(var(--t) * var(--sp-low))) translateY(calc(20vh + var(--sag-low))) rotate(calc(var(--t) * var(--rot-low)));opacity:1}
+    25%{transform:translate(-50%,-50%) translateX(calc(var(--t) * var(--sp-fan))) translateY(calc(2vh + var(--sag-fan))) rotate(calc(var(--t) * var(--rot-fan)));opacity:1}
+    45%{transform:translate(-50%,-50%) translateX(calc(var(--t) * var(--sp-fan))) translateY(calc(-13vh + var(--sag-fan))) rotate(calc(var(--t) * var(--rot-fan)));opacity:1}
+    56%{transform:translate(-50%,-50%) translateX(calc(var(--t) * var(--sp-fan))) translateY(calc(-16vh + var(--sag-fan))) rotate(calc(var(--t) * var(--rot-fan)));opacity:0}
+    72%{transform:translate(-50%,-50%) translateX(calc(var(--t) * var(--sp-low))) translateY(calc(20vh + var(--sag-low))) rotate(calc(var(--t) * var(--rot-low)));opacity:0}
+    90%{transform:translate(-50%,-50%) translateX(calc(var(--t) * var(--sp-low))) translateY(calc(20vh + var(--sag-low))) rotate(calc(var(--t) * var(--rot-low)));opacity:0}
+    100%{transform:translate(-50%,-50%) translateX(calc(var(--t) * var(--sp-low))) translateY(calc(20vh + var(--sag-low))) rotate(calc(var(--t) * var(--rot-low)));opacity:1}
   }
   .fan-card img{width:100%;height:100%;object-fit:cover}
-  .hero-wordmark{display:none}
+  .hero-wordmark{position:absolute;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;font-size:clamp(64px,13.5vw,205px);font-weight:600;letter-spacing:-.04em;line-height:1;white-space:nowrap;color:#0a0a0a;opacity:0;pointer-events:none;animation:wordmarkLoop 5s ease-in-out infinite;will-change:opacity,filter}
+  @keyframes wordmarkLoop{
+    0%,54%{opacity:0;filter:blur(16px);transform:scale(.985)}
+    74%{opacity:1;filter:blur(0);transform:scale(1)}
+    86%{opacity:1;filter:blur(0);transform:scale(1)}
+    96%,100%{opacity:0;filter:blur(10px);transform:scale(1.005)}
+  }
 
   /* ---------- Strips & stats ---------- */
   .sector-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:clamp(40px,6vw,72px);padding:20px 0;overflow:hidden}
@@ -232,10 +260,12 @@
     .meta-grid{grid-template-columns:1fr 1fr}
     .hero-scroll{height:auto}
     .hero-stage{min-height:480px}
-    .hero-core{bottom:34%}
-    .fan-card{width:54vw;--sp-low:15.5vw;--sp-fan:26vw;--rot-fan:8.6deg}
+    .hero-core{bottom:36%}
+    .fan-card{width:62vw;--sp-low:44vw;--sp-fan:57vw;--rot-low:6.5deg;--rot-fan:7.5deg}
+    .hero-wordmark{font-size:15.5vw}
     .sheet{inset:8px}
-    .header-actions .btn-dark{display:none}
+    .header-actions .btn-contact{display:none}
+    .header-dot{display:none}
     .brand{font-size:19px}
     .clockbox{display:none}
   }
@@ -244,8 +274,10 @@
     *{transition:none !important;animation:none !important}
     .hero-scroll{height:auto}
     .hero-stage{position:relative;top:0;height:min(92svh,760px)}
-    /* Static open fan instead of the loop */
-    .fan-card{transform:translate(-50%,-50%) translateX(calc(var(--t) * var(--sp-fan))) translateY(calc(15vh + var(--sag-fan))) rotate(calc(var(--t) * var(--rot-fan)));opacity:1}
+    /* Static open fan instead of the loop, text visible, wordmark hidden */
+    .fan-card{transform:translate(-50%,-50%) translateX(calc(var(--t) * var(--sp-fan))) translateY(calc(2vh + var(--sag-fan))) rotate(calc(var(--t) * var(--rot-fan)));opacity:1}
+    .hero-core{opacity:1}
+    .hero-wordmark{opacity:0}
   }
 </style>
 </head>
@@ -253,17 +285,16 @@
 
 <header>
   <div class="wrap header-in">
-    <a class="brand" href="#top">Qasim Raza <span>/ Decks</span></a>
-    <div class="clockbox mono" aria-label="Local time in Rawalpindi">
-      <span class="dot" aria-hidden="true"></span>
-      <span class="loc">Rawalpindi, PK</span>
-      <span id="clock">--:--:--</span>
-    </div>
+    <a class="brand" href="#top">Qasim Raza</a>
     <div class="header-actions">
-      <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
-      <a class="btn btn-dark" href="#contact">Start a project</a>
+      <div class="clockbox" aria-label="Local time in Rawalpindi">
+        <span class="loc">Rawalpindi ·</span>
+        <span id="clock">--:--:--</span>
+      </div>
+      <a class="btn btn-contact" href="#contact">Start a project</a>
+      <span class="header-dot" aria-hidden="true"></span>
       <div class="menu-wrap">
-        <button class="btn btn-ghost" id="menuBtn" type="button" aria-haspopup="true" aria-expanded="false">Menu</button>
+        <button class="menu-btn" id="menuBtn" type="button" aria-haspopup="true" aria-expanded="false"><span class="menu-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Menu</button>
         <nav class="menu-panel" id="menuPanel" aria-label="Site menu">
           <a href="#work">Selected Work <small>01</small></a>
           <a href="#services">Services <small>02</small></a>
@@ -574,17 +605,10 @@ var PROJECTS = [
 var clockEl = document.getElementById('clock');
 function tick(){
   try{
-    clockEl.textContent = new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Karachi',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date()) + ' PKT';
+    clockEl.textContent = new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Karachi',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).format(new Date());
   }catch(e){ clockEl.textContent = new Date().toLocaleTimeString(); }
 }
 tick(); setInterval(tick, 1000);
-
-/* ---------- Theme toggle (in-memory only) ---------- */
-document.getElementById('themeBtn').addEventListener('click', function(){
-  var root = document.documentElement;
-  var isDark = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
-  root.setAttribute('data-theme', isDark ? 'light' : 'dark');
-});
 
 /* ---------- Menu ---------- */
 var menuBtn = document.getElementById('menuBtn'), menuPanel = document.getElementById('menuPanel');
