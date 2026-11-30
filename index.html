@@ -2388,6 +2388,29 @@ if(copyDirectBtn){
           scrollCards.push(ofWrap);
           return;
         }
+        // mello: replaces Pedestal.ai (pIdx 2) with a single full mockup only,
+        // NOT clickable. No case study, no button.
+        if(pIdx === 2){
+          var mlItem = document.createElement('article');
+          mlItem.className = 'sc-sticky-item';
+          mlItem.innerHTML =
+            '<div>' +
+              '<div class="sc-feat-brand"><span class="sc-feat-brand-dots"><i class="hi"></i><i></i><i></i><i class="hi"></i></span><span>Food \u00b7 Plant Protein Dessert</span></div>' +
+              '<h3 class="sc-feat-title">mell\u00f6</h3>' +
+              '<p class="sc-feat-desc">Fuel your day. The mell\u00f6 way. Brand &amp; Business Brief, August 2026.</p>' +
+            '</div>';
+          stickyCol.appendChild(mlItem);
+          stickyItems.push(mlItem);
+          var mlWrap = document.createElement('div');
+          mlWrap.className = 'sc-scroll-card-wrap';
+          mlWrap.innerHTML =
+            '<div class="sc-feat-visual" aria-label="mello full mockup">' +
+              '<img src="decks/mello/mockup.png" alt="mello full mockup" loading="lazy" />' +
+            '</div>';
+          cardsCol.appendChild(mlWrap);
+          scrollCards.push(mlWrap);
+          return;
+        }
         var m = featMetrics[slot] || [ { v: p.slides, l: p.type }, { v: '100%', l: 'Editable' } ];
 
         // Sticky left item
