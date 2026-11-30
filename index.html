@@ -2365,6 +2365,29 @@ if(copyDirectBtn){
           scrollCards.push(bmWrap);
           return;
         }
+        // OrthoFX: replaces MedFast (pIdx 1) with a single full mockup only,
+        // NOT clickable. No case study, no button.
+        if(pIdx === 1){
+          var ofItem = document.createElement('article');
+          ofItem.className = 'sc-sticky-item';
+          ofItem.innerHTML =
+            '<div>' +
+              '<div class="sc-feat-brand"><span class="sc-feat-brand-dots"><i class="hi"></i><i></i><i></i><i class="hi"></i></span><span>Healthcare \u00b7 Clear Aligners</span></div>' +
+              '<h3 class="sc-feat-title">OrthoFX</h3>' +
+              '<p class="sc-feat-desc">Be You. Smile Confidently. A new generation of clear aligners, built around the way people actually live.</p>' +
+            '</div>';
+          stickyCol.appendChild(ofItem);
+          stickyItems.push(ofItem);
+          var ofWrap = document.createElement('div');
+          ofWrap.className = 'sc-scroll-card-wrap';
+          ofWrap.innerHTML =
+            '<div class="sc-feat-visual" aria-label="OrthoFX full mockup">' +
+              '<img src="decks/orthofx/mockup.png" alt="OrthoFX full mockup" loading="lazy" />' +
+            '</div>';
+          cardsCol.appendChild(ofWrap);
+          scrollCards.push(ofWrap);
+          return;
+        }
         var m = featMetrics[slot] || [ { v: p.slides, l: p.type }, { v: '100%', l: 'Editable' } ];
 
         // Sticky left item
