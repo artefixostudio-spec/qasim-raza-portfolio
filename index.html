@@ -1678,14 +1678,6 @@
       </article>
     </div>
 
-    <!-- Shortscut-Style Slide Timeline Strip -->
-    <div class="sc-timeline-wrap" data-reveal>
-      <div class="sc-timeline-ruler" aria-hidden="true">
-        <span>01S</span><span>02S</span><span>03S</span><span>04S</span><span>05S</span><span>06S</span>
-        <span>07S</span><span>08S</span><span>09S</span><span>10S</span><span>11S</span><span>12S</span>
-      </div>
-      <div class="sc-timeline-track" id="timelineTrack" aria-label="Quick slide timeline"></div>
-    </div>
   </section>
 <!-- SECTION 4: TESTIMONIALS (Exact two26.studio Interactive Orange Card Stack) -->
   <section class="sc-testimonials-wrap" id="testimonials" aria-label="Client reviews">
@@ -2548,23 +2540,6 @@ if(copyDirectBtn){
       updateStickyShowcase();
     }
 
-    // Services Timeline Strip
-    var tl = document.getElementById('timelineTrack');
-    if(tl){
-      PROJECTS.slice(0, 6).forEach(function(p, i){
-        var item = document.createElement('button');
-        item.type = 'button';
-        item.className = 'sc-tl-item' + (i === 0 ? ' is-selected' : '');
-        item.setAttribute('aria-label', p.title + ' preview');
-        item.innerHTML = '<img src="' + p.cover + '" alt="' + p.title + '" loading="lazy" />';
-        item.addEventListener('click', function(){
-          tl.querySelectorAll('.sc-tl-item').forEach(function(x){ x.classList.remove('is-selected'); });
-          item.classList.add('is-selected');
-          if(typeof openCase === 'function') openCase(i);
-        });
-        tl.appendChild(item);
-      });
-    }
   }
 
       // Scroll-Driven Word-by-Word Reveal on Headings & Subtitles (preserves .sc-display-em)
