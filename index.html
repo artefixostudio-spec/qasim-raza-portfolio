@@ -3020,7 +3020,7 @@ if(copyDirectBtn){
 })();
 
 </script>
-<!-- Cursor glow trail: thin red comet streak following the mouse, like the Tom Dekoning reference. -->
+<!-- Cursor trail: thin red ribbon that chases the mouse like a rope, smooth and soft, like the Tom Dekoning reference. -->
 <style>
   #cursorTrail { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 9999; pointer-events: none; }
 </style>
@@ -3033,7 +3033,7 @@ if(copyDirectBtn){
   if(!cv) return;
   var ctx = cv.getContext('2d');
   var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-  var W = 0, H = 0, pts = [], last = null, mx = -100, my = -100, inside = false;
+  var W = 0, H = 0;
   function size(){
     W = window.innerWidth; H = window.innerHeight;
     cv.width = Math.floor(W * dpr); cv.height = Math.floor(H * dpr);
@@ -3041,53 +3041,55 @@ if(copyDirectBtn){
   }
   size();
   window.addEventListener('resize', size, { passive: true });
-  function addPoint(x, y){
-    if(last){
-      var dx = x - last.x, dy = y - last.y, d = Math.sqrt(dx*dx + dy*dy);
-      var steps = Math.min(16, Math.max(1, Math.floor(d / 10)));
-      for(var i = 1; i <= steps; i++){
-        pts.push({ x: last.x + dx * i / steps, y: last.y + dy * i / steps, life: 1 });
-      }
-    } else {
-      pts.push({ x: x, y: y, life: 1 });
-    }
-    last = { x: x, y: y };
-    if(pts.length > 60) pts.splice(0, pts.length - 60);
-  }
+  // Rope: a chain of points chasing the mouse. Each point eases toward the
+  // one ahead of it, so the ribbon curves smoothly instead of following
+  // every tiny jitter of the raw mouse position.
+  var N = 28, chain = [], i;
+  for(i = 0; i < N; i++) chain.push({ x: -100, y: -100 });
+  var mx = -100, my = -100, inside = false, placed = false;
   document.addEventListener('mousemove', function(e){
-    mx = e.clientX; my = e.clientY; inside = true; addPoint(mx, my);
+    mx = e.clientX; my = e.clientY; inside = true;
+    if(!placed){
+      for(i = 0; i < N; i++){ chain[i].x = mx; chain[i].y = my; }
+      placed = true;
+    }
   }, { passive: true });
-  document.addEventListener('mouseleave', function(){ inside = false; last = null; });
-  function strokePass(width, alphaScale, blur){
+  document.addEventListener('mouseleave', function(){ inside = false; });
+  function drawPass(width, alpha, blur){
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    ctx.shadowColor = 'rgba(255, 32, 16, 0.9)'; ctx.shadowBlur = blur;
-    for(var i = 1; i < pts.length; i++){
-      var p0 = pts[i - 1], p1 = pts[i];
-      var a = p1.life * alphaScale;
-      if(a <= 0.01) continue;
-      ctx.strokeStyle = 'rgba(255, 42, 22, ' + a.toFixed(3) + ')';
-      ctx.lineWidth = Math.max(0.4, width * p1.life);
-      ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
+    ctx.shadowColor = 'rgba(255, 40, 20, 0.85)'; ctx.shadowBlur = blur;
+    for(var k = 1; k < N; k++){
+      var t = 1 - k / N; // 1 at the head, 0 at the tail
+      ctx.strokeStyle = 'rgba(255, 42, 22, ' + (alpha * t).toFixed(3) + ')';
+      ctx.lineWidth = Math.max(0.3, width * t);
+      ctx.beginPath();
+      ctx.moveTo(chain[k - 1].x, chain[k - 1].y);
+      ctx.lineTo(chain[k].x, chain[k].y);
+      ctx.stroke();
     }
     ctx.shadowBlur = 0;
   }
   function frame(){
+    if(placed){
+      var ease = 0.30;
+      chain[0].x += (mx - chain[0].x) * ease;
+      chain[0].y += (my - chain[0].y) * ease;
+      for(var k = 1; k < N; k++){
+        chain[k].x += (chain[k - 1].x - chain[k].x) * ease;
+        chain[k].y += (chain[k - 1].y - chain[k].y) * ease;
+      }
+    }
     ctx.clearRect(0, 0, W, H);
-    for(var i = pts.length - 1; i >= 0; i--){
-      pts[i].life -= 0.045;
-      if(pts[i].life <= 0) pts.splice(i, 1);
-    }
-    if(pts.length > 1){
+    if(placed){
       ctx.globalCompositeOperation = 'lighter';
-      strokePass(9, 0.10, 14);   // soft red halo, faint
-      strokePass(2.6, 0.95, 8);  // thin bright core line
-    }
-    if(inside){
-      ctx.globalCompositeOperation = 'lighter';
-      ctx.fillStyle = 'rgba(255, 240, 235, 0.95)';
-      ctx.shadowColor = 'rgba(255, 32, 16, 0.95)'; ctx.shadowBlur = 10;
-      ctx.beginPath(); ctx.arc(mx, my, 2.4, 0, Math.PI * 2); ctx.fill();
-      ctx.shadowBlur = 0;
+      drawPass(10, 0.10, 14);  // soft red halo
+      drawPass(2.4, 0.90, 6);  // thin bright core ribbon
+      if(inside){
+        ctx.fillStyle = 'rgba(255, 235, 230, 0.9)';
+        ctx.shadowColor = 'rgba(255, 40, 20, 0.9)'; ctx.shadowBlur = 8;
+        ctx.beginPath(); ctx.arc(chain[0].x, chain[0].y, 2.2, 0, Math.PI * 2); ctx.fill();
+        ctx.shadowBlur = 0;
+      }
     }
     requestAnimationFrame(frame);
   }
