@@ -3020,5 +3020,69 @@ if(copyDirectBtn){
 })();
 
 </script>
+<!-- Cursor glow trail: orange light streak follows the mouse, like Qasim's video. -->
+<style>
+  #cursorTrail { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 9999; pointer-events: none; }
+</style>
+<canvas id="cursorTrail" aria-hidden="true"></canvas>
+<script>
+(function(){
+  if(!window.matchMedia('(pointer: fine)').matches) return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var cv = document.getElementById('cursorTrail');
+  if(!cv) return;
+  var ctx = cv.getContext('2d');
+  var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  var W = 0, H = 0, pts = [], last = null, mx = -100, my = -100, inside = false;
+  function size(){
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.floor(W * dpr); cv.height = Math.floor(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  size();
+  window.addEventListener('resize', size, { passive: true });
+  function addPoint(x, y){
+    if(last){
+      var dx = x - last.x, dy = y - last.y, d = Math.sqrt(dx*dx + dy*dy);
+      var steps = Math.min(24, Math.max(1, Math.floor(d / 14)));
+      for(var i = 1; i <= steps; i++){
+        pts.push({ x: last.x + dx * i / steps, y: last.y + dy * i / steps, life: 1 });
+      }
+    } else {
+      pts.push({ x: x, y: y, life: 1 });
+    }
+    last = { x: x, y: y };
+    if(pts.length > 220) pts.splice(0, pts.length - 220);
+  }
+  document.addEventListener('mousemove', function(e){
+    mx = e.clientX; my = e.clientY; inside = true; addPoint(mx, my);
+  }, { passive: true });
+  document.addEventListener('mouseleave', function(){ inside = false; last = null; });
+  function glow(x, y, r, a){
+    var g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, 'rgba(255, 90, 20, ' + (0.55 * a) + ')');
+    g.addColorStop(0.35, 'rgba(255, 69, 0, ' + (0.28 * a) + ')');
+    g.addColorStop(1, 'rgba(255, 69, 0, 0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  }
+  function frame(){
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.16)';
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';
+    for(var i = pts.length - 1; i >= 0; i--){
+      var p = pts[i];
+      p.life -= 0.022;
+      if(p.life <= 0){ pts.splice(i, 1); continue; }
+      glow(p.x, p.y, 85, p.life);
+      glow(p.x, p.y, 26, p.life * 0.9);
+    }
+    if(inside) glow(mx, my, 46, 0.8);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>
