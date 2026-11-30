@@ -1746,7 +1746,7 @@
         <div class="sc-contact-direct">
           <div class="sc-contact-direct-meta">
             <small class="mono">Direct Email</small>
-            <a href="mailto:qasim@artefixo.com">qasim@artefixo.com</a>
+            <a href="mailto:qasimgraphicdesigner@gmail.com">qasimgraphicdesigner@gmail.com</a>
           </div>
           <button type="button" class="sc-copy-email-btn" id="copyDirectEmail">Copy email</button>
         </div>
@@ -1791,7 +1791,7 @@
         <textarea id="fMsg" placeholder="Slide count, preferred format (PowerPoint / Google Slides), and target deadline..."></textarea>
 
         <div class="brief-actions">
-          <a id="mailBtn" href="mailto:qasim@artefixo.com?subject=Project%20brief" class="brief-btn-primary">
+          <a id="mailBtn" href="mailto:qasimgraphicdesigner@gmail.com?subject=Project%20brief" class="brief-btn-primary">
             <span class="dot"></span>
             <span>Send via Email &rarr;</span>
           </a>
@@ -1822,8 +1822,8 @@
       </h2>
       <div class="sc-footer-email-block">
         <p class="sc-footer-email-label">Prefer email instead?</p>
-        <a href="mailto:qasim@artefixo.com?subject=Presentation%20Design%20Inquiry" class="button-032 sc-footer-email-link" data-split-btn>
-          <span class="button-032__inner"><span class="button-032__text">qasim@artefixo.com</span></span>
+        <a href="mailto:qasimgraphicdesigner@gmail.com?subject=Presentation%20Design%20Inquiry" class="button-032 sc-footer-email-link" data-split-btn>
+          <span class="button-032__inner"><span class="button-032__text">qasimgraphicdesigner@gmail.com</span></span>
         </a>
       </div>
     </div>
@@ -2121,12 +2121,12 @@ function briefText(){
 }
 function buildMail(){
   var subject = 'Project brief: ' + getType() + ' (' + getBudget() + ')';
-  mailBtn.href = 'mailto:qasim@artefixo.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(briefText());
+  mailBtn.href = 'mailto:qasimgraphicdesigner@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(briefText());
 }
 [fName, fEmail, fMsg].forEach(function(el){ el.addEventListener('input', buildMail); });
 buildMail();
 mailBtn.addEventListener('click', function(){
-  statusEl.textContent = 'Opening your email app addressed to qasim@artefixo.com...';
+  statusEl.textContent = 'Opening your email app addressed to qasimgraphicdesigner@gmail.com...';
 });
 document.getElementById('briefForm').addEventListener('submit', function(e){ e.preventDefault(); });
 var copyBriefBtn = document.getElementById('copyBtn');
@@ -2153,9 +2153,9 @@ if(copyDirectBtn){
       setTimeout(function(){ copyDirectBtn.textContent = 'Copy email'; }, 2000);
     };
     if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText('qasim@artefixo.com').then(doneEmail, function(){});
+      navigator.clipboard.writeText('qasimgraphicdesigner@gmail.com').then(doneEmail, function(){});
     } else {
-      var ta = document.createElement('textarea'); ta.value = 'qasim@artefixo.com'; document.body.appendChild(ta); ta.select();
+      var ta = document.createElement('textarea'); ta.value = 'qasimgraphicdesigner@gmail.com'; document.body.appendChild(ta); ta.select();
       try{ document.execCommand('copy'); doneEmail(); }catch(e){}
       document.body.removeChild(ta);
     }
