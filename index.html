@@ -3020,7 +3020,7 @@ if(copyDirectBtn){
 })();
 
 </script>
-<!-- Cursor glow trail: orange light streak follows the mouse, like Qasim's video. -->
+<!-- Cursor glow trail: thin red comet streak following the mouse, like the Tom Dekoning reference. -->
 <style>
   #cursorTrail { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 9999; pointer-events: none; }
 </style>
@@ -3044,7 +3044,7 @@ if(copyDirectBtn){
   function addPoint(x, y){
     if(last){
       var dx = x - last.x, dy = y - last.y, d = Math.sqrt(dx*dx + dy*dy);
-      var steps = Math.min(24, Math.max(1, Math.floor(d / 14)));
+      var steps = Math.min(16, Math.max(1, Math.floor(d / 10)));
       for(var i = 1; i <= steps; i++){
         pts.push({ x: last.x + dx * i / steps, y: last.y + dy * i / steps, life: 1 });
       }
@@ -3052,33 +3052,43 @@ if(copyDirectBtn){
       pts.push({ x: x, y: y, life: 1 });
     }
     last = { x: x, y: y };
-    if(pts.length > 220) pts.splice(0, pts.length - 220);
+    if(pts.length > 60) pts.splice(0, pts.length - 60);
   }
   document.addEventListener('mousemove', function(e){
     mx = e.clientX; my = e.clientY; inside = true; addPoint(mx, my);
   }, { passive: true });
   document.addEventListener('mouseleave', function(){ inside = false; last = null; });
-  function glow(x, y, r, a){
-    var g = ctx.createRadialGradient(x, y, 0, x, y, r);
-    g.addColorStop(0, 'rgba(255, 90, 20, ' + (0.55 * a) + ')');
-    g.addColorStop(0.35, 'rgba(255, 69, 0, ' + (0.28 * a) + ')');
-    g.addColorStop(1, 'rgba(255, 69, 0, 0)');
-    ctx.fillStyle = g;
-    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  function strokePass(width, alphaScale, blur){
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.shadowColor = 'rgba(255, 32, 16, 0.9)'; ctx.shadowBlur = blur;
+    for(var i = 1; i < pts.length; i++){
+      var p0 = pts[i - 1], p1 = pts[i];
+      var a = p1.life * alphaScale;
+      if(a <= 0.01) continue;
+      ctx.strokeStyle = 'rgba(255, 42, 22, ' + a.toFixed(3) + ')';
+      ctx.lineWidth = Math.max(0.4, width * p1.life);
+      ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
+    }
+    ctx.shadowBlur = 0;
   }
   function frame(){
-    ctx.globalCompositeOperation = 'destination-out';
-    ctx.fillStyle = 'rgba(0, 0, 0, 0.16)';
-    ctx.fillRect(0, 0, W, H);
-    ctx.globalCompositeOperation = 'lighter';
+    ctx.clearRect(0, 0, W, H);
     for(var i = pts.length - 1; i >= 0; i--){
-      var p = pts[i];
-      p.life -= 0.022;
-      if(p.life <= 0){ pts.splice(i, 1); continue; }
-      glow(p.x, p.y, 85, p.life);
-      glow(p.x, p.y, 26, p.life * 0.9);
+      pts[i].life -= 0.045;
+      if(pts[i].life <= 0) pts.splice(i, 1);
     }
-    if(inside) glow(mx, my, 46, 0.8);
+    if(pts.length > 1){
+      ctx.globalCompositeOperation = 'lighter';
+      strokePass(9, 0.10, 14);   // soft red halo, faint
+      strokePass(2.6, 0.95, 8);  // thin bright core line
+    }
+    if(inside){
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.fillStyle = 'rgba(255, 240, 235, 0.95)';
+      ctx.shadowColor = 'rgba(255, 32, 16, 0.95)'; ctx.shadowBlur = 10;
+      ctx.beginPath(); ctx.arc(mx, my, 2.4, 0, Math.PI * 2); ctx.fill();
+      ctx.shadowBlur = 0;
+    }
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
