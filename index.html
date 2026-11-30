@@ -2316,6 +2316,29 @@ if(copyDirectBtn){
     var scrollCards = [];
 
     if(stickyCol && cardsCol){
+      // Tegy: single full mockup only, first featured project, NOT clickable.
+      // Qasim sent this mockup first, more mockups to follow. No case study,
+      // no View case study button, no data-open-idx, so clicking does nothing.
+      (function(){
+        var stItem = document.createElement('article');
+        stItem.className = 'sc-sticky-item is-active';
+        stItem.innerHTML =
+          '<div>' +
+            '<div class="sc-feat-brand"><span class="sc-feat-brand-dots"><i class="hi"></i><i></i><i></i><i class="hi"></i></span><span>Logistics \u00b7 Freight Brokerage</span></div>' +
+            '<h3 class="sc-feat-title">Tegy Inc</h3>' +
+            '<p class="sc-feat-desc">Grow Your Brokerage With Tegy. The Transparent Load Board.</p>' +
+          '</div>';
+        stickyCol.appendChild(stItem);
+        stickyItems.push(stItem);
+        var cardWrap = document.createElement('div');
+        cardWrap.className = 'sc-scroll-card-wrap';
+        cardWrap.innerHTML =
+          '<div class="sc-feat-visual" aria-label="Tegy Inc full mockup">' +
+            '<img src="decks/tegy/mockup.png" alt="Tegy Inc full mockup" loading="lazy" />' +
+          '</div>';
+        cardsCol.appendChild(cardWrap);
+        scrollCards.push(cardWrap);
+      })();
       featIndices.forEach(function(pIdx, slot){
         var p = PROJECTS[pIdx];
         if(!p) return;
@@ -2323,7 +2346,7 @@ if(copyDirectBtn){
 
         // Sticky left item
         var stItem = document.createElement('article');
-        stItem.className = 'sc-sticky-item' + (slot === 0 ? ' is-active' : '');
+        stItem.className = 'sc-sticky-item';
         stItem.innerHTML =
           '<div>' +
             '<div class="sc-feat-brand"><span class="sc-feat-brand-dots"><i class="hi"></i><i></i><i></i><i class="hi"></i></span><span>' + p.sector + '</span></div>' +
