@@ -2342,6 +2342,29 @@ if(copyDirectBtn){
       featIndices.forEach(function(pIdx, slot){
         var p = PROJECTS[pIdx];
         if(!p) return;
+        // Blue More: replaces ProduceX (pIdx 0) with a single full mockup only,
+        // NOT clickable. Qasim: "iski jagan ye lagao". No case study, no button.
+        if(pIdx === 0){
+          var bmItem = document.createElement('article');
+          bmItem.className = 'sc-sticky-item';
+          bmItem.innerHTML =
+            '<div>' +
+              '<div class="sc-feat-brand"><span class="sc-feat-brand-dots"><i class="hi"></i><i></i><i></i><i class="hi"></i></span><span>Travel \u00b7 Luxury Yacht Charter</span></div>' +
+              '<h3 class="sc-feat-title">Blue More Yachting</h3>' +
+              '<p class="sc-feat-desc">The Art of Luxury Yacht Charter. Gulets and motor yachts across Turkiye, Greece and Croatia.</p>' +
+            '</div>';
+          stickyCol.appendChild(bmItem);
+          stickyItems.push(bmItem);
+          var bmWrap = document.createElement('div');
+          bmWrap.className = 'sc-scroll-card-wrap';
+          bmWrap.innerHTML =
+            '<div class="sc-feat-visual" aria-label="Blue More Yachting full mockup">' +
+              '<img src="decks/bluemore/mockup.png" alt="Blue More Yachting full mockup" loading="lazy" />' +
+            '</div>';
+          cardsCol.appendChild(bmWrap);
+          scrollCards.push(bmWrap);
+          return;
+        }
         var m = featMetrics[slot] || [ { v: p.slides, l: p.type }, { v: '100%', l: 'Editable' } ];
 
         // Sticky left item
