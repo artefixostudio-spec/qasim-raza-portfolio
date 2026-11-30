@@ -1362,6 +1362,28 @@
   }
 
 
+  /* ---------- Premium rotating testimonials (inspiration style) ---------- */
+  .qt-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: clamp(28px, 4vw, 48px); }
+  .qt-count { font-size: 13px; font-weight: 600; letter-spacing: 0.06em; color: #817f79; }
+  .qt-main { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(28px, 5vw, 80px); align-items: start; padding: clamp(8px, 1vw, 16px) 0 clamp(28px, 4vw, 48px); transition: opacity 0.45s ease, transform 0.45s ease; }
+  .qt-main.is-fading { opacity: 0; transform: translateY(14px); }
+  .qt-mark { display: block; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(64px, 7vw, 110px); line-height: 0.6; color: #ff4500; height: 0.55em; }
+  .qt-quote { margin: 18px 0 0; font-family: "Gt Standard", "Inter", sans-serif; font-size: clamp(2.6rem, 5.2vw, 4.8rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.02; color: #000000; max-width: 12ch; }
+  .qt-body { margin: clamp(56px, 6vw, 96px) 0 0; font-size: clamp(15px, 1.15vw, 18px); line-height: 1.6; color: #3d3b37; max-width: 44ch; }
+  .qt-person { display: flex; align-items: center; gap: 14px; margin-top: 28px; }
+  .qt-ava { width: 52px; height: 52px; border-radius: 50%; background: #000000; color: #fefcf6; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; letter-spacing: 0.02em; flex: none; }
+  .qt-who { display: flex; flex-direction: column; gap: 2px; }
+  .qt-who b { font-size: 16px; font-weight: 700; color: #000000; }
+  .qt-who span { font-size: 13px; color: #817f79; }
+  .qt-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(12px, 2vw, 28px); }
+  .qt-tab { background: none; border: 0; padding: 0; text-align: left; cursor: pointer; font-family: inherit; }
+  .qt-tab-line { display: block; height: 2px; background: #e3e2dd; position: relative; overflow: hidden; }
+  .qt-tab-line i { display: block; height: 100%; width: 0; background: #ff4500; transition: none; }
+  .qt-tab.is-active .qt-tab-line i { width: 100%; transition: width 5.5s linear; }
+  .qt-tab-num { display: block; margin-top: 12px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: #817f79; }
+  .qt-tab-name { display: block; margin-top: 4px; font-size: 15px; font-weight: 600; color: #000000; }
+  .qt-tab:not(.is-active) .qt-tab-name { color: #817f79; }
+  @media (max-width: 767px) { .qt-main { grid-template-columns: 1fr; } .qt-body { margin-top: 8px; } .qt-tabs { gap: 10px; } .qt-tab-name { font-size: 12px; } }
   /* ---------- Contact & Footer ---------- */
   .sc-contact-wrap { background: #fefcf6; padding: clamp(28px, 4vw, 56px) clamp(16px, 2vw, 32px) 24px; max-width: 1640px; margin: 0 auto; }
   .sc-contact-box { background: #161716; color: #fefcf6; border-radius: 8px; }
@@ -1681,122 +1703,30 @@
   </section>
 <!-- SECTION 4: TESTIMONIALS (Exact two26.studio Interactive Orange Card Stack) -->
   <section class="sc-testimonials-wrap" id="testimonials" aria-label="Client reviews">
-    <div class="two26-header" data-reveal>
+    <div class="qt-top" data-reveal>
       <span class="sc-eyebrow-pill">TESTIMONIALS</span>
-      <h2 class="two26-section-heading">Apparently, they like <em class="sc-display-em">my work</em></h2>
+      <span class="qt-count">05 client stories</span>
     </div>
-
-    <div class="two26-body" data-reveal>
-      <div class="two26-stage" id="two26Stage" role="region" aria-label="Interactive testimonial card stack — click top half for next, bottom half for previous">
-        <!-- Custom Black Cursor Arrow Follower (0deg Up / 180deg Down) -->
-        <div class="two26-nav-arrow" id="two26Arrow" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-            <path d="M8 13V3M8 3L3.5 7.5M8 3L12.5 7.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+    <div class="qt-main" id="qtMain" data-reveal>
+      <div class="qt-quote-col">
+        <span class="qt-mark" aria-hidden="true">&ldquo;</span>
+        <h3 class="qt-quote" id="qtQuote">The smoothest collaboration.</h3>
+      </div>
+      <div class="qt-body-col">
+        <p class="qt-body" id="qtBody">He's sharp, always responsive, and has a real talent for turning rough notes into investor-ready slides. Tight deadlines, shifting data, tricky story structure &mdash; Qasim always shows up with solutions. Couldn't recommend him more!</p>
+        <div class="qt-person">
+          <span class="qt-ava" id="qtAva">DB</span>
+          <span class="qt-who"><b id="qtName">Daniel Brooks</b><span id="qtRole">Founder, ProduceX</span></span>
         </div>
-
-        <!-- Stacked Cards -->
-        <div class="two26-list" id="two26List">
-
-        <div class="two26-card-item" data-card-idx="0">
-          <div class="two26-card">
-            <h3 class="two26-card-heading">Working with Qasim has been one of the smoothest collaborations I've had</h3>
-            <div class="two26-card-btm">
-              <div class="two26-card-pfp">
-                <div class="two26-img-wrap">
-                  <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231a3c34%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%232e6f5e%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22120%22%20height%3D%22120%22%20fill%3D%22url(%23g)%22%2F%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2245%22%20r%3D%2220%22%20fill%3D%22%23fefcf6%22%20fill-opacity%3D%220.9%22%2F%3E%3Cpath%20d%3D%22M24%20108c4-22%2020-34%2036-34s32%2012%2036%2034%22%20fill%3D%22%23fefcf6%22%20fill-opacity%3D%220.9%22%2F%3E%3Ctext%20x%3D%2260%22%20y%3D%22114%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22700%22%20fill%3D%22%231a3c34%22%3EDB%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Daniel Brooks" />
-                </div>
-                <div class="two26-pfp-info">
-                  <div class="two26-pfp-name">Daniel Brooks</div>
-                  <div class="two26-pfp-role">Founder, ProduceX</div>
-                </div>
-              </div>
-              <p class="two26-card-para">He's sharp, always responsive, and has a real talent for turning rough notes into investor-ready slides. Tight deadlines, shifting data, tricky story structure — Qasim always shows up with solutions. Couldn't recommend him more!</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="two26-card-item" data-card-idx="1">
-          <div class="two26-card">
-            <h3 class="two26-card-heading">Every slide carried the narrative clearly on its own</h3>
-            <div class="two26-card-btm">
-              <div class="two26-card-pfp">
-                <div class="two26-img-wrap">
-                  <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%232c3e50%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%234b6584%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22120%22%20height%3D%22120%22%20fill%3D%22url(%23g)%22%2F%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2245%22%20r%3D%2220%22%20fill%3D%22%23fefcf6%22%20fill-opacity%3D%220.9%22%2F%3E%3Cpath%20d%3D%22M24%20108c4-22%2020-34%2036-34s32%2012%2036%2034%22%20fill%3D%22%23fefcf6%22%20fill-opacity%3D%220.9%22%2F%3E%3Ctext%20x%3D%2260%22%20y%3D%22114%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22700%22%20fill%3D%22%232c3e50%22%3ESM%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Sarah Mitchell" />
-                </div>
-                <div class="two26-pfp-info">
-                  <div class="two26-pfp-name">Sarah Mitchell</div>
-                  <div class="two26-pfp-role">Co-Founder, MedFast</div>
-                </div>
-              </div>
-              <p class="two26-card-para">Qasim connected three complex healthcare markets into one crystal-clear 27-slide story. Investors understood the $36B opportunity inside two minutes without anyone in the room explaining it.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="two26-card-item" data-card-idx="2">
-          <div class="two26-card">
-            <h3 class="two26-card-heading">Four pitch decks with Qasim and still counting</h3>
-            <div class="two26-card-btm">
-              <div class="two26-card-pfp">
-                <div class="two26-img-wrap">
-                  <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231b263b%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23415a77%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22120%22%20height%3D%22120%22%20fill%3D%22url(%23g)%22%2F%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2245%22%20r%3D%2220%22%20fill%3D%22%23fefcf6%22%20fill-opacity%3D%220.9%22%2F%3E%3Cpath%20d%3D%22M24%20108c4-22%2020-34%2036-34s32%2012%2036%2034%22%20fill%3D%22%23fefcf6%22%20fill-opacity%3D%220.9%22%2F%3E%3Ctext%20x%3D%2260%22%20y%3D%22114%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22700%22%20fill%3D%22%231b263b%22%3ETA%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Tariq Al-Mansoor" />
-                </div>
-                <div class="two26-pfp-info">
-                  <div class="two26-pfp-name">Tariq Al-Mansoor</div>
-                  <div class="two26-pfp-role">Managing Partner, Synras</div>
-                </div>
-              </div>
-              <p class="two26-card-para">We've partnered on investor decks, enterprise sales presentations, and board templates — and it's been effortless every time. Clean typography, sharp data visuals, and 100% editable files.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="two26-card-item" data-card-idx="3">
-          <div class="two26-card">
-            <h3 class="two26-card-heading">Better visual storytelling than we ever imagined</h3>
-            <div class="two26-card-btm">
-              <div class="two26-card-pfp">
-                <div class="two26-img-wrap">
-                  <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%233d2c2e%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%236d4c41%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22120%22%20height%3D%22120%22%20fill%3D%22url(%23g)%22%2F%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2245%22%20r%3D%2220%22%20fill%3D%22%23fefcf6%22%20fill-opacity%3D%220.9%22%2F%3E%3Cpath%20d%3D%22M24%20108c4-22%2020-34%2036-34s32%2012%2036%2034%22%20fill%3D%22%23fefcf6%22%20fill-opacity%3D%220.9%22%2F%3E%3Ctext%20x%3D%2260%22%20y%3D%22114%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22700%22%20fill%3D%22%233d2c2e%22%3EER%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Elena Rostova" />
-                </div>
-                <div class="two26-pfp-info">
-                  <div class="two26-pfp-name">Elena Rostova</div>
-                  <div class="two26-pfp-role">Brand Director, Larry Bev</div>
-                </div>
-              </div>
-              <p class="two26-card-para">He took our raw beverage brand concept, built a category-creating 44-slide deck from scratch, and delivered custom artwork and layouts that stand out immediately in every inbox.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="two26-card-item" data-card-idx="4">
-          <div class="two26-card">
-            <h3 class="two26-card-heading">Turned complex fintech metrics into slides investors trust</h3>
-            <div class="two26-card-btm">
-              <div class="two26-card-pfp">
-                <div class="two26-img-wrap">
-                  <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%2314213d%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%232b4570%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22120%22%20height%3D%22120%22%20fill%3D%22url(%23g)%22%2F%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2245%22%20r%3D%2220%22%20fill%3D%22%23fefcf6%22%20fill-opacity%3D%220.9%22%2F%3E%3Cpath%20d%3D%22M24%20108c4-22%2020-34%2036-34s32%2012%2036%2034%22%20fill%3D%22%23fefcf6%22%20fill-opacity%3D%220.9%22%2F%3E%3Ctext%20x%3D%2260%22%20y%3D%22114%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22700%22%20fill%3D%22%2314213d%22%3EMV%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Marcus Vance" />
-                </div>
-                <div class="two26-pfp-info">
-                  <div class="two26-pfp-name">Marcus Vance</div>
-                  <div class="two26-pfp-role">CEO, KrillPay</div>
-                </div>
-              </div>
-              <p class="two26-card-para">Qasim stripped away the clutter, built custom unit-economics charts that make one clear point per slide, and handed over a PowerPoint master our whole leadership team still uses.</p>
-            </div>
-          </div>
-        </div>
-        </div>
-
-        <!-- Right Sidebar Ticks -->
-        <div class="two26-sidebar" id="two26Sidebar" aria-hidden="true"></div>
-
-        <!-- Touch / Keyboard Hint -->
-        <div class="two26-hint" aria-hidden="true">Click or swipe to shuffle</div>
       </div>
     </div>
-
+    <div class="qt-tabs" id="qtTabs" role="tablist" aria-label="Testimonials">
+      <button type="button" class="qt-tab is-active" role="tab" aria-selected="true" data-idx="0"><span class="qt-tab-line"><i></i></span><span class="qt-tab-num">01 / 05</span><span class="qt-tab-name">Daniel Brooks</span></button>
+      <button type="button" class="qt-tab" role="tab" aria-selected="false" data-idx="1"><span class="qt-tab-line"><i></i></span><span class="qt-tab-num">02 / 05</span><span class="qt-tab-name">Sarah Mitchell</span></button>
+      <button type="button" class="qt-tab" role="tab" aria-selected="false" data-idx="2"><span class="qt-tab-line"><i></i></span><span class="qt-tab-num">03 / 05</span><span class="qt-tab-name">Tariq Al-Mansoor</span></button>
+      <button type="button" class="qt-tab" role="tab" aria-selected="false" data-idx="3"><span class="qt-tab-line"><i></i></span><span class="qt-tab-num">04 / 05</span><span class="qt-tab-name">Elena Rostova</span></button>
+      <button type="button" class="qt-tab" role="tab" aria-selected="false" data-idx="4"><span class="qt-tab-line"><i></i></span><span class="qt-tab-num">05 / 05</span><span class="qt-tab-name">Marcus Vance</span></button>
+    </div>
     <!-- Compact 4-Stat Proof Strip -->
     <div class="two26-stats-wrap">
       <div class="sc-stats-grid">
@@ -2647,199 +2577,52 @@ if(copyDirectBtn){
   });
 
   
-  // 6. two26.studio Physical Testimonial Deck Stack + Custom Cursor Arrow
+  // 6. Premium rotating testimonials (inspiration style: big quote, tabs with progress)
   (function(){
-    var stage = document.getElementById('two26Stage');
-    var arrow = document.getElementById('two26Arrow');
-    var sidebar = document.getElementById('two26Sidebar');
-    if(!stage) return;
-
-    var cards = Array.prototype.slice.call(stage.querySelectorAll('.two26-card-item'));
-    var total = cards.length;
-    if(!total) return;
-
-    var angles = [-7.5, 6.8, -5.5, 8.2, -6.5];
-    var currentIndex = 0;
-    var isAnimating = false;
-
-    // Build sidebar horizontal ticks
-    var ticks = [];
-    if(sidebar){
-      sidebar.innerHTML = '';
-      for(var i = 0; i < total; i++){
-        var tk = document.createElement('div');
-        tk.className = 'two26-tick';
-        sidebar.appendChild(tk);
-        ticks.push(tk);
-      }
-    }
-
-    function updateTicks(activeIdx){
-      ticks.forEach(function(tk, idx){
-        var active = idx === activeIdx;
-        tk.style.width = active ? '34px' : '14px';
-        tk.style.opacity = active ? '1' : '0.38';
-      });
-    }
-
-    function setCardTransform(card, yPct, rotDeg, withTransition){
-      card.style.transition = withTransition
-        ? 'transform 0.38s cubic-bezier(0.22, 0.72, 0, 1)'
-        : 'none';
-      card.style.transform = 'translate(-50%, -50%) translateY(' + yPct + '%) rotate(' + rotDeg + 'deg)';
-    }
-
-    function layoutStack(withTransition){
-      cards.forEach(function(card, i){
-        var order = (i - currentIndex + total) % total;
-        card.style.zIndex = String(total - order);
-        var rot = (i === currentIndex) ? 0 : angles[i % angles.length];
-        setCardTransform(card, 0, rot, withTransition);
-      });
-      updateTicks(currentIndex);
-    }
-
-    layoutStack(false);
-
-    function goToNextCard(){
-      if(isAnimating || total <= 1) return;
-      isAnimating = true;
-      var outIdx = currentIndex;
-      var outCard = cards[outIdx];
-      var nextIdx = (currentIndex + 1) % total;
-      var inCard = cards[nextIdx];
-
-      // Straighten incoming card smoothly
-      setCardTransform(inCard, 0, 0, true);
-      updateTicks(nextIdx);
-
-      // Outgoing flies UP (-140%) with tilt
-      var tiltOff = outIdx % 2 === 0 ? 9 : -9;
-      outCard.style.transition = 'transform 0.36s cubic-bezier(0.55, 0.06, 0.68, 0.19)';
-      outCard.style.transform = 'translate(-50%, -50%) translateY(-140%) rotate(' + (angles[outIdx % angles.length] + tiltOff) + 'deg)';
-
-      setTimeout(function(){
-        currentIndex = nextIdx;
-        cards.forEach(function(c, idx){
-          var order = (idx - currentIndex + total) % total;
-          c.style.zIndex = String(total - order);
+    var data = [
+      { q: "The smoothest collaboration.", b: "He's sharp, always responsive, and has a real talent for turning rough notes into investor-ready slides. Tight deadlines, shifting data, tricky story structure \u2014 Qasim always shows up with solutions. Couldn't recommend him more!", n: "Daniel Brooks", r: "Founder, ProduceX", a: "DB" },
+      { q: "Every slide carried the narrative.", b: "Qasim connected three complex healthcare markets into one crystal-clear 27-slide story. Investors understood the $36B opportunity inside two minutes without anyone in the room explaining it.", n: "Sarah Mitchell", r: "Co-Founder, MedFast", a: "SM" },
+      { q: "Four decks and counting.", b: "We've partnered on investor decks, enterprise sales presentations, and board templates \u2014 and it's been effortless every time. Clean typography, sharp data visuals, and 100% editable files.", n: "Tariq Al-Mansoor", r: "Managing Partner, Synras", a: "TA" },
+      { q: "Better than we imagined.", b: "He took our raw beverage brand concept, built a category-creating 44-slide deck from scratch, and delivered custom artwork and layouts that stand out immediately in every inbox.", n: "Elena Rostova", r: "Brand Director, Larry Bev", a: "ER" },
+      { q: "Slides investors trust.", b: "Qasim stripped away the clutter, built custom unit-economics charts that make one clear point per slide, and handed over a PowerPoint master our whole leadership team still uses.", n: "Marcus Vance", r: "CEO, KrillPay", a: "MV" }
+    ];
+    var main = document.getElementById('qtMain');
+    var quote = document.getElementById('qtQuote');
+    var bodyEl = document.getElementById('qtBody');
+    var ava = document.getElementById('qtAva');
+    var nameEl = document.getElementById('qtName');
+    var roleEl = document.getElementById('qtRole');
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.qt-tab'));
+    if(!main || !tabs.length) return;
+    var cur = 0, timer = null, DUR = 5500;
+    function render(i, instant){
+      cur = i;
+      var d = data[i];
+      var apply = function(){
+        quote.textContent = d.q; bodyEl.textContent = d.b;
+        ava.textContent = d.a; nameEl.textContent = d.n; roleEl.textContent = d.r;
+        tabs.forEach(function(t, k){
+          t.classList.toggle('is-active', k === i);
+          t.setAttribute('aria-selected', k === i ? 'true' : 'false');
         });
-        outCard.style.zIndex = '1';
-
-        // Slide back DOWN into bottom of deck
-        setCardTransform(outCard, 0, angles[outIdx % angles.length], true);
-        setTimeout(function(){
-          layoutStack(true);
-          isAnimating = false;
-        }, 380);
-      }, 360);
+        main.classList.remove('is-fading');
+      };
+      if(instant){ apply(); return; }
+      main.classList.add('is-fading');
+      setTimeout(apply, 380);
     }
-
-    function goToPrevCard(){
-      if(isAnimating || total <= 1) return;
-      isAnimating = true;
-      var prevIdx = (currentIndex - 1 + total) % total;
-      var inCard = cards[prevIdx];
-      var curCard = cards[currentIndex];
-
-      // Current active card settles back into background tilt
-      setCardTransform(curCard, 0, angles[currentIndex % angles.length], true);
-      updateTicks(prevIdx);
-
-      // Bottom card slides DOWN (+125%) out from behind deck
-      var tiltOff = prevIdx % 2 === 0 ? 8 : -8;
-      inCard.style.transition = 'transform 0.36s cubic-bezier(0.55, 0.06, 0.68, 0.19)';
-      inCard.style.transform = 'translate(-50%, -50%) translateY(125%) rotate(' + (angles[prevIdx % angles.length] + tiltOff) + 'deg)';
-
-      setTimeout(function(){
-        currentIndex = prevIdx;
-        cards.forEach(function(c, idx){
-          var order = (idx - currentIndex + total) % total;
-          c.style.zIndex = String(total - order);
-        });
-        inCard.style.zIndex = String(total + 10);
-
-        // Slide UP onto top of deck cleanly at 0deg
-        setCardTransform(inCard, 0, 0, true);
-        setTimeout(function(){
-          layoutStack(true);
-          isAnimating = false;
-        }, 380);
-      }, 360);
-    }
-
-    // Custom Cursor Arrow Follower (Top half -> UP 0deg / Bottom half -> DOWN 180deg)
-    var isTouch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-    if(arrow && !isTouch){
-      var arrowSvg = arrow.querySelector('svg');
-      var curX = 0, curY = 0, targX = 0, targY = 0, arrowVisible = false;
-
-      function animArrow(){
-        if(arrowVisible){
-          curX += (targX - curX) * 0.25;
-          curY += (targY - curY) * 0.25;
-          arrow.style.left = curX.toFixed(1) + 'px';
-          arrow.style.top  = curY.toFixed(1) + 'px';
-        }
-        window.requestAnimationFrame(animArrow);
-      }
-      window.requestAnimationFrame(animArrow);
-
-      stage.addEventListener('mouseenter', function(e){
-        var rect = stage.getBoundingClientRect();
-        curX = targX = e.clientX - rect.left;
-        curY = targY = e.clientY - rect.top;
-        arrow.style.left = curX + 'px';
-        arrow.style.top = curY + 'px';
-        arrowVisible = true;
-        arrow.style.opacity = '1';
-        arrow.style.transform = 'translate(-50%, -50%) scale(1)';
-        if(arrowSvg) arrowSvg.style.transform = (curY < rect.height / 2) ? 'rotate(0deg)' : 'rotate(180deg)';
-      });
-
-      stage.addEventListener('mousemove', function(e){
-        var rect = stage.getBoundingClientRect();
-        targX = e.clientX - rect.left;
-        targY = e.clientY - rect.top;
-        if(arrowSvg){
-          arrowSvg.style.transform = (targY < rect.height / 2) ? 'rotate(0deg)' : 'rotate(180deg)';
-        }
-      }, { passive: true });
-
-      stage.addEventListener('mouseleave', function(){
-        arrowVisible = false;
-        arrow.style.opacity = '0';
-        arrow.style.transform = 'translate(-50%, -50%) scale(0)';
-      });
-    }
-
-    // Touch swipe support
-    var touchStartY = 0, touchStartX = 0, isSwipe = false;
-    stage.addEventListener('touchstart', function(e){
-      if(e.touches.length === 1){
-        touchStartY = e.touches[0].clientY;
-        touchStartX = e.touches[0].clientX;
-        isSwipe = false;
-      }
-    }, { passive: true });
-    stage.addEventListener('touchend', function(e){
-      if(e.changedTouches.length === 1){
-        var dy = touchStartY - e.changedTouches[0].clientY;
-        var dx = Math.abs(touchStartX - e.changedTouches[0].clientX);
-        if(Math.abs(dy) > 35 && Math.abs(dy) > dx){
-          isSwipe = true;
-          if(dy > 0) goToNextCard(); else goToPrevCard();
-        }
-      }
-    }, { passive: true });
-
-    // Click handler (Top half = Next, Bottom half = Prev)
-    stage.addEventListener('click', function(e){
-      if(e.target.closest('a, button') || isSwipe) return;
-      var rect = stage.getBoundingClientRect();
-      var clickY = e.clientY - rect.top;
-      if(clickY < rect.height / 2) goToNextCard(); else goToPrevCard();
+    function start(){ stop(); timer = setInterval(function(){ render((cur + 1) % data.length); }, DUR); }
+    function stop(){ if(timer){ clearInterval(timer); timer = null; } }
+    tabs.forEach(function(t, k){
+      t.addEventListener('click', function(){ render(k); start(); });
     });
+    var wrap = document.getElementById('testimonials');
+    if(wrap){
+      wrap.addEventListener('mouseenter', stop);
+      wrap.addEventListener('mouseleave', start);
+    }
+    render(0, true);
+    start();
   })();
   // 8. Shortscut Footer: CTA Slide Reel + Live Headquarters Analog Clock + Back to Top
   (function(){
