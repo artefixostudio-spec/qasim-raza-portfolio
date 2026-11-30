@@ -2411,6 +2411,29 @@ if(copyDirectBtn){
           scrollCards.push(mlWrap);
           return;
         }
+        // aethos: replaces KrillPay (pIdx 3) with a single full mockup only,
+        // NOT clickable. No case study, no button.
+        if(pIdx === 3){
+          var aeItem = document.createElement('article');
+          aeItem.className = 'sc-sticky-item';
+          aeItem.innerHTML =
+            '<div>' +
+              '<div class="sc-feat-brand"><span class="sc-feat-brand-dots"><i class="hi"></i><i></i><i></i><i class="hi"></i></span><span>Hospitality \u00b7 Private Members Club</span></div>' +
+              '<h3 class="sc-feat-title">aethos</h3>' +
+              '<p class="sc-feat-desc">Elevating The Membership Experience. The Group Membership Director\u2019s Playbook.</p>' +
+            '</div>';
+          stickyCol.appendChild(aeItem);
+          stickyItems.push(aeItem);
+          var aeWrap = document.createElement('div');
+          aeWrap.className = 'sc-scroll-card-wrap';
+          aeWrap.innerHTML =
+            '<div class="sc-feat-visual" aria-label="aethos full mockup">' +
+              '<img src="decks/aethos/mockup.png" alt="aethos full mockup" loading="lazy" />' +
+            '</div>';
+          cardsCol.appendChild(aeWrap);
+          scrollCards.push(aeWrap);
+          return;
+        }
         var m = featMetrics[slot] || [ { v: p.slides, l: p.type }, { v: '100%', l: 'Editable' } ];
 
         // Sticky left item
