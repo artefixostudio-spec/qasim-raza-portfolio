@@ -738,56 +738,282 @@
     transform: translateY(0);
   }
 
-  /* Compact, Sleek Contact Section */
-  /* Compact contact rules applied above */
+  /* Refined Contact Section & Right-Side Form Card UX */
+  .sc-contact-box {
+    display: grid;
+    grid-template-columns: 0.92fr 1.15fr !important;
+    gap: clamp(28px, 4vw, 56px) !important;
+    padding: clamp(28px, 4vw, 52px) !important;
+    border-radius: 20px !important;
+    align-items: stretch !important;
+  }
+  .sc-contact-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 28px;
+  }
   .sc-contact-box h2 {
-    font-size: clamp(26px, 3.2vw, 44px) !important;
-    margin: 12px 0 10px !important;
+    font-size: clamp(30px, 3.6vw, 48px) !important;
+    margin: 16px 0 12px !important;
+    line-height: 1.03 !important;
   }
   .sc-contact-box .intro {
-    font-size: 14.5px !important;
-    line-height: 1.5 !important;
+    font-size: 15px !important;
+    line-height: 1.55 !important;
     margin: 0 !important;
+    color: rgba(254, 252, 246, 0.72) !important;
+    max-width: 40ch !important;
   }
   .sc-contact-box .promise {
-    margin-top: 18px !important;
-    gap: 8px !important;
+    margin-top: 24px !important;
+    gap: 12px !important;
+    padding-top: 20px;
+    border-top: 1px solid rgba(254, 252, 246, 0.1);
   }
   .sc-contact-box .promise div {
-    font-size: 13.5px !important;
+    font-size: 14px !important;
+    color: rgba(254, 252, 246, 0.88);
+    align-items: baseline;
   }
+  .sc-contact-box .promise b {
+    color: #ff4500 !important;
+    opacity: 1 !important;
+    font-size: 11px !important;
+    min-width: 22px;
+  }
+  .sc-contact-direct {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .sc-contact-direct-meta small {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(254, 252, 246, 0.55);
+    margin-bottom: 2px;
+  }
+  .sc-contact-direct-meta a {
+    color: #fefcf6;
+    font-size: 14.5px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .sc-contact-direct-meta a:hover { color: #ff4500; }
+  .sc-copy-email-btn {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fefcf6;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease;
+  }
+  .sc-copy-email-btn:hover { background: rgba(255, 69, 0, 0.18); border-color: #ff4500; }
+
+  /* Right Side Brief Card */
   .sc-contact-box .brief {
-    padding: clamp(16px, 2vw, 24px) !important;
-    border-radius: 10px !important;
+    background: #fefcf6 !important;
+    color: #161716 !important;
+    padding: clamp(22px, 2.6vw, 32px) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    display: flex;
+    flex-direction: column;
+  }
+  .brief-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #e6e4dc;
+  }
+  .brief-title {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: #161716;
+    margin: 0;
+  }
+  .brief-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: #52504c;
+    background: #f2f0e8;
+    border: 1px solid #e3e1d8;
+    padding: 5px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .brief-badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #16a34a;
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
+  }
+  .brief-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .brief-field {
+    display: flex;
+    flex-direction: column;
   }
   .sc-contact-box .brief label {
     font-size: 11px !important;
-    margin: 11px 0 6px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase !important;
+    color: #6b6862 !important;
+    margin: 14px 0 6px !important;
   }
-  .sc-contact-box .brief label:first-child { margin-top: 0 !important; }
+  .brief-row-2 .brief-field label {
+    margin-top: 0 !important;
+  }
   .sc-contact-box .brief input[type="text"],
   .sc-contact-box .brief input[type="email"],
   .sc-contact-box .brief textarea {
-    padding: 8px 12px !important;
-    font-size: 13.5px !important;
-    border-radius: 8px !important;
-    min-height: 36px !important;
+    width: 100%;
+    padding: 10px 13px !important;
+    font-size: 14px !important;
+    border-radius: 10px !important;
+    border: 1px solid #dedcd3 !important;
+    background: #f7f6f1 !important;
+    color: #161716 !important;
+    transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+  }
+  .sc-contact-box .brief input[type="text"]:focus,
+  .sc-contact-box .brief input[type="email"]:focus,
+  .sc-contact-box .brief textarea:focus {
+    background: #ffffff !important;
+    border-color: #ff4500 !important;
+    box-shadow: 0 0 0 3px rgba(255, 69, 0, 0.12) !important;
+    outline: none;
   }
   .sc-contact-box .brief textarea {
-    min-height: 62px !important;
+    min-height: 78px !important;
+    line-height: 1.5;
+    resize: vertical;
+  }
+  .sc-contact-box .choice-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
   }
   .sc-contact-box .choice {
-    padding: 5px 12px !important;
+    padding: 7px 13px !important;
     font-size: 12.5px !important;
-    min-height: 32px !important;
+    font-weight: 500 !important;
+    min-height: 34px !important;
+    border-radius: 8px !important;
+    border: 1px solid #dedcd3 !important;
+    background: #f7f6f1 !important;
+    color: #2f2e2b !important;
+    cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .sc-contact-box .choice:hover {
+    border-color: #b8b5ab !important;
+    background: #efede6 !important;
+  }
+  .sc-contact-box .choice.active {
+    background: #ff4500 !important;
+    border-color: #ff4500 !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(255, 69, 0, 0.22);
   }
   .sc-contact-box .brief-actions {
-    margin-top: 14px !important;
+    margin-top: 18px !important;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .brief-btn-primary {
+    flex: 1 1 190px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 20px;
+    border-radius: 10px;
+    background: #161716;
+    color: #fefcf6;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid #161716;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease, transform 0.16s ease;
+  }
+  .brief-btn-primary:hover {
+    background: #ff4500;
+    border-color: #ff4500;
+    transform: translateY(-1px);
+  }
+  .brief-btn-primary .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #ff4500;
+    transition: background 0.18s ease;
+  }
+  .brief-btn-primary:hover .dot {
+    background: #ffffff;
+  }
+  .brief-btn-secondary {
+    flex: 0 1 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 44px;
+    padding: 0 18px;
+    border-radius: 10px;
+    background: transparent;
+    color: #161716;
+    font-size: 13.5px;
+    font-weight: 500;
+    border: 1px solid #d3d0c7;
+    cursor: pointer;
+    transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+  }
+  .brief-btn-secondary:hover {
+    border-color: #161716;
+    background: #f2f0e8;
+  }
+  .brief-btn-secondary.is-copied {
+    border-color: #16a34a;
+    color: #15803d;
+    background: rgba(22, 163, 74, 0.08);
   }
   .sc-contact-box .brief .status {
-    margin: 8px 0 0 !important;
+    margin: 10px 0 0 !important;
     font-size: 12.5px !important;
-    min-height: 16px !important;
+    min-height: 18px !important;
+    color: #52504c !important;
+  }
+  @media (max-width: 600px) {
+    .brief-row-2 { grid-template-columns: 1fr; }
+    .brief-actions { flex-direction: column; align-items: stretch; }
   }
   @media (max-width: 900px) {
     .sc-sticky-showcase { grid-template-columns: 1fr; }
@@ -1584,52 +1810,70 @@
   <!-- SECTION 5: CONTACT BRIEF BUILDER -->
   <section class="sc-contact-wrap" id="contact" aria-label="Start a project">
     <div class="contact-box sc-contact-box" data-reveal>
-      <div>
-        <span class="sc-eyebrow-pill sc-pill-dark">START <span class="sc-eyebrow-dot"></span> A PROJECT</span>
-        <h2 style="margin-top:20px;">Let's build <em class="sc-display-em">what lasts.</em></h2>
-        <p class="intro">Tell me about the deck you need. Fill in the brief below and open it directly in your mail app, or copy it to send anywhere.</p>
-        <div class="promise">
-          <div><b>01</b><span>Every deck shown here is real client work I designed from scratch.</span></div>
-          <div><b>02</b><span>Pick a project type and budget range so my first reply is specific.</span></div>
-          <div><b>03</b><span>Delivered 100% editable in PowerPoint, Google Slides, and PDF.</span></div>
+      <div class="sc-contact-left">
+        <div>
+          <span class="sc-eyebrow-pill sc-pill-dark">START <span class="sc-eyebrow-dot"></span> A PROJECT</span>
+          <h2>Let's build <em class="sc-display-em">what lasts.</em></h2>
+          <p class="intro">Share a quick brief on your right and send it straight via email or copy it in one click.</p>
+          <div class="promise">
+            <div><b>01</b><span>100% original client decks tailored to your narrative.</span></div>
+            <div><b>02</b><span>Clear scope & pricing reply within 24 hours.</span></div>
+            <div><b>03</b><span>Editable handover in PowerPoint, Google Slides & PDF.</span></div>
+          </div>
+        </div>
+        <div class="sc-contact-direct">
+          <div class="sc-contact-direct-meta">
+            <small class="mono">Direct Email</small>
+            <a href="mailto:qasim@artefixo.com">qasim@artefixo.com</a>
+          </div>
+          <button type="button" class="sc-copy-email-btn" id="copyDirectEmail">Copy email</button>
         </div>
       </div>
+
       <form class="brief" id="briefForm">
-        <label for="fName">Your name</label>
-        <input type="text" id="fName" autocomplete="name" placeholder="e.g. Sara Khan" />
-        <label for="fEmail">Your email</label>
-        <input type="email" id="fEmail" autocomplete="email" placeholder="you@company.com" />
-        <label>Project type</label>
+        <div class="brief-head">
+          <h3 class="brief-title">Project Brief</h3>
+          <span class="brief-badge"><span class="brief-badge-dot"></span>Replies in &lt; 24h</span>
+        </div>
+
+        <div class="brief-row-2">
+          <div class="brief-field">
+            <label for="fName">Your name</label>
+            <input type="text" id="fName" autocomplete="name" placeholder="Sara Khan" />
+          </div>
+          <div class="brief-field">
+            <label for="fEmail">Your email</label>
+            <input type="email" id="fEmail" autocomplete="email" placeholder="you@company.com" />
+          </div>
+        </div>
+
+        <label>Deck type</label>
         <div class="choice-row" id="typeRow">
           <button type="button" class="choice active">Investor Pitch Deck</button>
-          <button type="button" class="choice">Corporate Presentation</button>
-          <button type="button" class="choice">Sales Presentation</button>
-          <button type="button" class="choice">Google Slides</button>
-          <button type="button" class="choice">PowerPoint</button>
-          <button type="button" class="choice">Something else</button>
+          <button type="button" class="choice">Sales Deck</button>
+          <button type="button" class="choice">Corporate Deck</button>
+          <button type="button" class="choice">Deck Redesign</button>
+          <button type="button" class="choice">Other</button>
         </div>
+
         <label>Budget range (USD)</label>
         <div class="choice-row" id="budgetRow">
           <button type="button" class="choice">Under $500</button>
-          <button type="button" class="choice active">$500 to $1,500</button>
-          <button type="button" class="choice">$1,500 to $3,000</button>
+          <button type="button" class="choice active">$500 – $1,500</button>
+          <button type="button" class="choice">$1,500 – $3,000</button>
           <button type="button" class="choice">$3,000+</button>
-          <button type="button" class="choice">Not sure yet</button>
+          <button type="button" class="choice">Not sure</button>
         </div>
-        <label for="fMsg">About the project</label>
-        <textarea id="fMsg" placeholder="What are you raising or selling, how many slides do you have today, and when do you need it?"></textarea>
+
+        <label for="fMsg">Project details</label>
+        <textarea id="fMsg" placeholder="Slide count, preferred format (PowerPoint / Google Slides), and target deadline..."></textarea>
+
         <div class="brief-actions">
-          <a id="mailBtn" href="mailto:?subject=Project%20brief" class="button-097">
-    <span class="button-097__hover" aria-hidden="true">
-      <span class="button-097__bg is--hover"></span>
-      <span class="button-097__inner"><span class="button-097__text">Open in mail app</span></span>
-    </span>
-    <span class="button-097__default">
-      <span class="button-097__bg is--default"></span>
-      <span class="button-097__inner"><span class="button-097__text">Open in mail app</span></span>
-    </span>
-  </a>
-          <button class="btn btn-outline" type="button" id="copyBtn">Copy brief</button>
+          <a id="mailBtn" href="mailto:qasim@artefixo.com?subject=Project%20brief" class="brief-btn-primary">
+            <span class="dot"></span>
+            <span>Send via Email &rarr;</span>
+          </a>
+          <button class="brief-btn-secondary" type="button" id="copyBtn">Copy brief</button>
         </div>
         <p class="status" id="briefStatus" role="status"></p>
       </form>
@@ -1955,21 +2199,46 @@ function briefText(){
 }
 function buildMail(){
   var subject = 'Project brief: ' + getType() + ' (' + getBudget() + ')';
-  mailBtn.href = 'mailto:?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(briefText());
+  mailBtn.href = 'mailto:qasim@artefixo.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(briefText());
 }
 [fName, fEmail, fMsg].forEach(function(el){ el.addEventListener('input', buildMail); });
 buildMail();
+mailBtn.addEventListener('click', function(){
+  statusEl.textContent = 'Opening your email app addressed to qasim@artefixo.com...';
+});
 document.getElementById('briefForm').addEventListener('submit', function(e){ e.preventDefault(); });
-document.getElementById('copyBtn').addEventListener('click', function(){
+var copyBriefBtn = document.getElementById('copyBtn');
+copyBriefBtn.addEventListener('click', function(){
   var text = briefText();
-  function done(){ statusEl.textContent = 'Brief copied. Paste it into any email or message to send it.'; }
+  function done(){
+    statusEl.textContent = 'Brief copied to clipboard — paste it anywhere to send.';
+    copyBriefBtn.textContent = 'Copied ✓';
+    copyBriefBtn.classList.add('is-copied');
+    setTimeout(function(){ copyBriefBtn.textContent = 'Copy brief'; copyBriefBtn.classList.remove('is-copied'); }, 2200);
+  }
   function fallback(){
     var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
-    try{ document.execCommand('copy'); done(); }catch(e){ statusEl.textContent = 'Copy did not work in this browser. Select the fields above and copy them manually.'; }
+    try{ document.execCommand('copy'); done(); }catch(e){ statusEl.textContent = 'Copy did not work in this browser. Select and copy manually.'; }
     document.body.removeChild(ta);
   }
   if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, fallback); } else { fallback(); }
 });
+var copyDirectBtn = document.getElementById('copyDirectEmail');
+if(copyDirectBtn){
+  copyDirectBtn.addEventListener('click', function(){
+    var doneEmail = function(){
+      copyDirectBtn.textContent = 'Copied ✓';
+      setTimeout(function(){ copyDirectBtn.textContent = 'Copy email'; }, 2000);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText('qasim@artefixo.com').then(doneEmail, function(){});
+    } else {
+      var ta = document.createElement('textarea'); ta.value = 'qasim@artefixo.com'; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); doneEmail(); }catch(e){}
+      document.body.removeChild(ta);
+    }
+  });
+}
 
 
 /* ---------- Shortscut Interactive Animations & Personal Portfolio Logic ---------- */
