@@ -617,8 +617,16 @@
   .sc-feat-brand-dots { display: grid; grid-template-columns: repeat(2, 5px); gap: 2px; }
   .sc-feat-brand-dots i { width: 5px; height: 5px; background: #000000; display: block; border-radius: 1px; }
   .sc-feat-brand-dots i.hi { background: #ff4500; }
-  .sc-feat-title { font-family: "Gt Standard", "Inter", sans-serif; font-size: clamp(2.4rem, 4.3vw, 4.6rem); font-weight: 700; line-height: 0.96; letter-spacing: -0.04em; margin: 14px 0 12px; color: #000000; }
-  .sc-feat-desc { margin: 0; max-width: 34ch; color: #817f79; font-size: clamp(15px, 1.05vw, 17px); line-height: 1.45; }
+  .sc-feat-title { font-family: "Gt Standard", "Inter", sans-serif; font-size: clamp(2.4rem, 4.3vw, 4.6rem); font-weight: 700; line-height: 0.96; letter-spacing: -0.04em; margin: 14px 0 0; color: #000000; min-height: 1.92em; }
+  .sc-feat-desc { margin: 10px 0 0; max-width: 34ch; color: #817f79; font-size: clamp(15px, 1.05vw, 17px); line-height: 1.45; min-height: 2.9em; }
+  .sc-feat-eyebrow { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .sc-feat-num { font-family: "Gt Standard", "Inter", sans-serif; font-size: clamp(28px, 2.6vw, 40px); font-weight: 700; letter-spacing: -0.04em; line-height: 1; color: transparent; -webkit-text-stroke: 1.2px #000000; }
+  .sc-feat-num small { font-size: 0.45em; letter-spacing: 0; -webkit-text-stroke: 0; color: #817f79; }
+  .sc-feat-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #ff4500; border: 1px solid rgba(255, 69, 0, 0.45); border-radius: 999px; padding: 6px 12px; white-space: nowrap; }
+  .sc-feat-hook { margin: 16px 0 0; font-size: clamp(18px, 1.4vw, 22px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; color: #000000; }
+  .sc-feat-hook em { font-style: normal; color: #ff4500; }
+  .sc-feat-meta { display: flex; flex-wrap: wrap; gap: 6px 20px; border-top: 1px solid #d8d6d0; padding-top: 16px; font-size: 13px; font-weight: 600; color: #55524d; }
+  .sc-feat-meta b { color: #000000; }
   .sc-feat-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-bottom: 18px; }
   .sc-feat-stat b { display: block; font-family: "Gt Standard", "Inter", sans-serif; font-size: clamp(28px, 2.8vw, 42px); font-weight: 700; letter-spacing: -0.04em; line-height: 1; color: #ff4500; }
   .sc-feat-stat span { display: block; margin-top: 6px; font-size: 13px; font-weight: 600; line-height: 1.25; color: #161716; max-width: 16ch; }
@@ -662,6 +670,7 @@
     left: 0;
     right: 0;
     top: 50%;
+    height: clamp(430px, 50vh, 500px);
     transform: translateY(-42%);
     opacity: 0;
     pointer-events: none;
@@ -2324,10 +2333,13 @@ if(copyDirectBtn){
         stItem.className = 'sc-sticky-item is-active';
         stItem.innerHTML =
           '<div>' +
+            '<div class="sc-feat-eyebrow"><span class="sc-feat-num">01 <small>/ 05</small></span><span class="sc-feat-tag">Featured project</span></div>' +
             '<div class="sc-feat-brand"><span class="sc-feat-brand-dots"><i class="hi"></i><i></i><i></i><i class="hi"></i></span><span>Logistics \u00b7 Freight Brokerage</span></div>' +
             '<h3 class="sc-feat-title">Tegy Inc</h3>' +
-            '<p class="sc-feat-desc">Grow Your Brokerage With Tegy. The Transparent Load Board.</p>' +
-          '</div>';
+            '<p class="sc-feat-hook">No hidden costs. <em>No surprise fees.</em></p>' +
+            '<p class="sc-feat-desc">Grow your brokerage with Tegy. The transparent load board.</p>' +
+          '</div>' +
+          '<div class="sc-feat-meta"><span><b>Freight Brokerage</b></span><span>2026 \u00b7 Full deck</span></div>';
         stickyCol.appendChild(stItem);
         stickyItems.push(stItem);
         var cardWrap = document.createElement('div');
@@ -2349,10 +2361,13 @@ if(copyDirectBtn){
           bmItem.className = 'sc-sticky-item';
           bmItem.innerHTML =
             '<div>' +
+              '<div class="sc-feat-eyebrow"><span class="sc-feat-num">02 <small>/ 05</small></span><span class="sc-feat-tag">Featured project</span></div>' +
               '<div class="sc-feat-brand"><span class="sc-feat-brand-dots"><i class="hi"></i><i></i><i></i><i class="hi"></i></span><span>Travel \u00b7 Luxury Yacht Charter</span></div>' +
               '<h3 class="sc-feat-title">Blue More Yachting</h3>' +
-              '<p class="sc-feat-desc">The Art of Luxury Yacht Charter. Gulets and motor yachts across Turkiye, Greece and Croatia.</p>' +
-            '</div>';
+              '<p class="sc-feat-hook">14 years at sea. <em>242 yachts. 100% inspected.</em></p>' +
+              '<p class="sc-feat-desc">Gulets and motor yachts across Turkiye, Greece and Croatia.</p>' +
+            '</div>' +
+            '<div class="sc-feat-meta"><span><b>Turkiye \u00b7 Greece \u00b7 Croatia</b></span><span>Luxury Yacht Charter</span></div>';
           stickyCol.appendChild(bmItem);
           stickyItems.push(bmItem);
           var bmWrap = document.createElement('div');
@@ -2372,10 +2387,13 @@ if(copyDirectBtn){
           ofItem.className = 'sc-sticky-item';
           ofItem.innerHTML =
             '<div>' +
+              '<div class="sc-feat-eyebrow"><span class="sc-feat-num">03 <small>/ 05</small></span><span class="sc-feat-tag">Featured project</span></div>' +
               '<div class="sc-feat-brand"><span class="sc-feat-brand-dots"><i class="hi"></i><i></i><i></i><i class="hi"></i></span><span>Healthcare \u00b7 Clear Aligners</span></div>' +
               '<h3 class="sc-feat-title">OrthoFX</h3>' +
-              '<p class="sc-feat-desc">Be You. Smile Confidently. A new generation of clear aligners, built around the way people actually live.</p>' +
-            '</div>';
+              '<p class="sc-feat-hook">12 hours is enough. <em>50% less wear time.</em></p>' +
+              '<p class="sc-feat-desc">A new generation of clear aligners, built around real life.</p>' +
+            '</div>' +
+            '<div class="sc-feat-meta"><span><b>AirFlex \u00b7 FXClear</b></span><span>FDA-cleared system</span></div>';
           stickyCol.appendChild(ofItem);
           stickyItems.push(ofItem);
           var ofWrap = document.createElement('div');
@@ -2395,10 +2413,13 @@ if(copyDirectBtn){
           mlItem.className = 'sc-sticky-item';
           mlItem.innerHTML =
             '<div>' +
+              '<div class="sc-feat-eyebrow"><span class="sc-feat-num">04 <small>/ 05</small></span><span class="sc-feat-tag">Featured project</span></div>' +
               '<div class="sc-feat-brand"><span class="sc-feat-brand-dots"><i class="hi"></i><i></i><i></i><i class="hi"></i></span><span>Food \u00b7 Plant Protein Dessert</span></div>' +
               '<h3 class="sc-feat-title">mell\u00f6</h3>' +
-              '<p class="sc-feat-desc">Fuel your day. The mell\u00f6 way. Brand &amp; Business Brief, August 2026.</p>' +
-            '</div>';
+              '<p class="sc-feat-hook">20g protein. 6g fiber. <em>0g added sugar.</em></p>' +
+              '<p class="sc-feat-desc">Fuel your day. The mell\u00f6 way. Brand &amp; Business Brief.</p>' +
+            '</div>' +
+            '<div class="sc-feat-meta"><span><b>$3.49\u20133.99 retail</b></span><span>August 2026</span></div>';
           stickyCol.appendChild(mlItem);
           stickyItems.push(mlItem);
           var mlWrap = document.createElement('div');
@@ -2418,10 +2439,13 @@ if(copyDirectBtn){
           aeItem.className = 'sc-sticky-item';
           aeItem.innerHTML =
             '<div>' +
+              '<div class="sc-feat-eyebrow"><span class="sc-feat-num">05 <small>/ 05</small></span><span class="sc-feat-tag">Featured project</span></div>' +
               '<div class="sc-feat-brand"><span class="sc-feat-brand-dots"><i class="hi"></i><i></i><i></i><i class="hi"></i></span><span>Hospitality \u00b7 Private Members Club</span></div>' +
               '<h3 class="sc-feat-title">aethos</h3>' +
-              '<p class="sc-feat-desc">Elevating The Membership Experience. The Group Membership Director\u2019s Playbook.</p>' +
-            '</div>';
+              '<p class="sc-feat-hook">They turn challenges <em>into opportunities.</em></p>' +
+              '<p class="sc-feat-desc">Elevating the membership experience. The Group Membership Director\u2019s Playbook.</p>' +
+            '</div>' +
+            '<div class="sc-feat-meta"><span><b>Private Members Club</b></span><span>December 2025</span></div>';
           stickyCol.appendChild(aeItem);
           stickyItems.push(aeItem);
           var aeWrap = document.createElement('div');
