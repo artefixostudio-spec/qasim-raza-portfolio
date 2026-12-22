@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://artefixostudio-spec.github.io/qasim-raza-portfolio/sitemap.xml
+Sitemap: https://qasimraza.com/sitemap.xml
